@@ -25,6 +25,11 @@ import {
   Truck,
   RefreshCw,
   Gift,
+  Wallet,
+  Receipt,
+  ClipboardList,
+  Boxes,
+  Building2,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
@@ -42,6 +47,12 @@ const DEFAULT_NAV = [
     icon: LayoutDashboard,
     exact: true,
   },
+  { to: "/admin/pdv", label: "Caixa / PDV", icon: Wallet },
+  { to: "/admin/vendas", label: "Vendas", icon: Receipt },
+  { to: "/admin/orcamentos", label: "Orçamentos", icon: ClipboardList },
+  { to: "/admin/caixa", label: "Caixa (turnos)", icon: DollarSign },
+  { to: "/admin/estoque", label: "Estoque Atacado", icon: Boxes },
+  { to: "/admin/clientes-atacado", label: "Clientes Atacado", icon: Building2 },
   { to: "/admin/bi", label: "B.I.", icon: BarChart },
   { to: "/admin/produtos", label: "Produtos", icon: Package },
   { to: "/admin/categorias", label: "Categorias", icon: FolderTree },

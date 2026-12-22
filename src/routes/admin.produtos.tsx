@@ -17,6 +17,7 @@ import { toast } from "sonner";
 import type { Product } from "@/lib/data";
 import { ImageCropModal } from "@/components/ImageCropModal";
 import { Modal } from "@/components/AdminModal";
+import { isCodeTaken, nextProductCode } from "@/lib/erp";
 
 export const Route = createFileRoute("/admin/produtos")({
   component: Page,
@@ -202,6 +203,7 @@ function ProductForm({
   categories: { id: string; name: string }[];
   onSave: (p: Product) => void;
 }) {
+  const allProducts = useStore((s) => s.products);
   const [p, setP] = useState(product);
   const [tab, setTab] = useState<"basico" | "midia" | "var" | "desc">("basico");
   const tabs = [
@@ -215,6 +217,10 @@ function ProductForm({
     <form
       onSubmit={(e) => {
         e.preventDefault();
+        if (isCodeTaken(allProducts, p.sku, p.id)) {
+          toast.error(`O código ${p.sku} já pertence a outro produto`);
+          return;
+        }
         onSave({
           ...p,
           price: parseFloat(p.price as any) || 0,
@@ -247,12 +253,23 @@ function ProductForm({
             className="col-span-2"
             required
           />
-          <Field
-            label="SKU"
-            value={p.sku}
-            onChange={(v) => setP({ ...p, sku: v })}
-            required
-          />
+          <div className="flex items-end gap-2">
+            <Field
+              label="SKU / Código"
+              value={p.sku}
+              onChange={(v) => setP({ ...p, sku: v })}
+              className="flex-1"
+              required
+            />
+            <button
+              type="button"
+              onClick={() => setP({ ...p, sku: nextProductCode(allProducts) })}
+              className="h-11 px-3 rounded-xl border border-border text-xs font-semibold whitespace-nowrap hover:bg-muted"
+              title="Gerar o próximo código disponível"
+            >
+              Gerar
+            </button>
+          </div>
           <div className="block col-span-2">
             <span className="text-xs font-medium text-muted-foreground mb-1 block">
               Categorias

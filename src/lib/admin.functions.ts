@@ -233,6 +233,11 @@ const WRITE_TABLES = [
   "orders",
   "activity_logs",
   "product_waitlist",
+  "erp_clients",
+  "erp_quotes",
+  "erp_cash_sessions",
+  "erp_cash_entries",
+  "erp_product_prices",
 ] as const;
 
 export const adminUpsertFn = createServerFn({ method: "POST" })
@@ -325,6 +330,13 @@ const READ_TABLES = [
   "orders",
   "product_waitlist",
   "activity_logs",
+  "erp_clients",
+  "erp_sales",
+  "erp_quotes",
+  "erp_cash_sessions",
+  "erp_cash_entries",
+  "erp_stock_moves",
+  "erp_product_prices",
 ] as const;
 
 export const adminReadTableFn = createServerFn({ method: "POST" })
