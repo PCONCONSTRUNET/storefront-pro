@@ -95,13 +95,13 @@ export function AdminLayout({
     if (saved) {
       try {
         const order = JSON.parse(saved) as string[];
-        const sorted = [...DEFAULT_NAV].sort((a, b) => {
-          const indexA = order.indexOf(a.to);
-          const indexB = order.indexOf(b.to);
-          if (indexA === -1) return 1;
-          if (indexB === -1) return -1;
-          return indexA - indexB;
-        });
+        // Itens novos (que não existiam quando a ordem foi salva) entram no topo,
+        // na ordem padrão, em vez de sumirem no fim do menu.
+        const fresh = DEFAULT_NAV.filter((n) => !order.includes(n.to));
+        const known = order
+          .map((to) => DEFAULT_NAV.find((n) => n.to === to))
+          .filter((n): n is (typeof DEFAULT_NAV)[number] => !!n);
+        const sorted = [...fresh, ...known];
         setNavItems(sorted);
       } catch (e) {}
     }
